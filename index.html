@@ -1,141 +1,124 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JLS Soluções em Tecnologia</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JLS Soluções em Tecnologia | Automação Comercial</title>
+  <meta name="description" content="Automação comercial com Uniplus, Avec, certificado digital e suporte técnico especializado. Atendimento remoto para todo o Brasil.">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; color: #1f2937; background: #f5f7fb; }
-    header {
-      background: linear-gradient(135deg, #0f172a, #1e40af);
-      color: white;
-      padding: 70px 20px;
-      text-align: center;
+    body { font-family: Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+    a { text-decoration: none; }
+    .topbar { background: #020617; color: white; padding: 12px 20px; text-align: center; font-size: 15px; }
+    .hero {
+      min-height: 82vh; display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 70px 20px; color: white;
+      background: linear-gradient(rgba(2,6,23,.85), rgba(30,64,175,.82)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover; background-position: center;
     }
-    header h1 { font-size: 42px; margin-bottom: 15px; }
-    header p { font-size: 20px; margin-bottom: 25px; }
-    .btn {
-      display: inline-block;
-      background: #22c55e;
-      color: white;
-      padding: 15px 28px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 18px;
+    .hero h1 { font-size: 48px; max-width: 900px; margin: 0 auto 18px; line-height: 1.12; }
+    .hero p { font-size: 21px; max-width: 780px; margin: 0 auto 28px; line-height: 1.6; color: #e5e7eb; }
+    .btn { display: inline-block; background: #22c55e; color: white; padding: 17px 30px; border-radius: 10px; font-weight: bold; font-size: 18px; box-shadow: 0 10px 25px rgba(34,197,94,.35); }
+    .btn:hover { background: #16a34a; }
+    .btn2 { background: white; color: #1e40af; margin-left: 10px; box-shadow: none; }
+    section { max-width: 1150px; margin: auto; padding: 70px 20px; }
+    h2 { text-align: center; font-size: 34px; margin-bottom: 18px; }
+    .subtitle { text-align: center; color: #475569; font-size: 18px; margin-bottom: 38px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 22px; }
+    .card { background: white; padding: 30px; border-radius: 18px; box-shadow: 0 10px 30px rgba(15,23,42,.08); border: 1px solid #e2e8f0; }
+    .card h3 { color: #1d4ed8; margin-bottom: 12px; font-size: 23px; }
+    .card p { color: #475569; line-height: 1.7; font-size: 16px; }
+    .highlight { background: #0f172a; color: white; border-radius: 22px; padding: 45px; text-align: center; }
+    .highlight h2 { color: white; }
+    .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 15px; margin-top: 28px; }
+    .benefits div { background: rgba(255,255,255,.08); padding: 18px; border-radius: 12px; font-size: 17px; }
+    .cta { background: linear-gradient(135deg, #1e40af, #0f172a); color: white; text-align: center; padding: 65px 20px; }
+    .cta h2 { color: white; }
+    .cta p { font-size: 19px; max-width: 780px; margin: 0 auto 28px; color: #e5e7eb; line-height: 1.6; }
+    footer { background: #020617; color: #cbd5e1; text-align: center; padding: 35px 20px; }
+    .zapfix { position: fixed; right: 18px; bottom: 18px; background: #22c55e; color: white; padding: 15px 18px; border-radius: 999px; font-weight: bold; box-shadow: 0 10px 25px rgba(0,0,0,.25); z-index: 999; }
+    @media(max-width: 650px) {
+      .hero h1 { font-size: 34px; }
+      .hero p { font-size: 18px; }
+      .btn { display: block; margin: 12px auto; max-width: 310px; }
+      .btn2 { margin-left: auto; }
     }
-    section { max-width: 1100px; margin: auto; padding: 50px 20px; }
-    h2 { text-align: center; font-size: 32px; margin-bottom: 30px; color: #0f172a; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
-    }
-    .card {
-      background: white;
-      padding: 28px;
-      border-radius: 14px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-    }
-    .card h3 { color: #1e40af; margin-bottom: 12px; font-size: 23px; }
-    .card p { line-height: 1.6; }
-    .about {
-      background: white;
-      border-radius: 14px;
-      padding: 35px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-      line-height: 1.8;
-      font-size: 18px;
-      text-align: center;
-    }
-    .vantagens {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-      font-size: 18px;
-    }
-    .vantagens div {
-      background: white;
-      padding: 18px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-    }
-    footer {
-      background: #0f172a;
-      color: white;
-      text-align: center;
-      padding: 35px 20px;
-    }
-    footer a { color: #22c55e; text-decoration: none; font-weight: bold; }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>JLS Soluções em Tecnologia</h1>
-  <p>Automação Comercial • Uniplus • Avec • Certificado Digital</p>
-  <a class="btn" href="https://wa.me/5577999999999" target="_blank">Falar no WhatsApp</a>
+<div class="topbar">Atendimento remoto para empresas em todo o Brasil | WhatsApp: (77) 98858-9814</div>
+
+<header class="hero">
+  <div>
+    <h1>Automação comercial para sua empresa vender mais e controlar melhor</h1>
+    <p>Implantação, treinamento e suporte para Uniplus, Avec, certificado digital, emissão de notas fiscais, estoque, financeiro e frente de caixa.</p>
+    <a class="btn" href="https://wa.me/5577988589814?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20JLS%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o" target="_blank">Quero uma demonstração</a>
+    <a class="btn btn2" href="#servicos">Ver serviços</a>
+  </div>
 </header>
 
-<section>
-  <h2>Transforme sua empresa com tecnologia</h2>
-  <div class="about">
-    Implantação, treinamento e suporte especializado para sistemas de automação comercial.
-    Atendemos lojas, mercados, distribuidoras, salões de beleza, barbearias e clínicas de estética.
-  </div>
-</section>
-
-<section>
-  <h2>Nossos Serviços</h2>
-  <div class="cards">
+<section id="servicos">
+  <h2>Soluções para o seu negócio</h2>
+  <p class="subtitle">Tecnologia simples, suporte próximo e sistema certo para cada tipo de empresa.</p>
+  <div class="grid">
     <div class="card">
       <h3>Uniplus</h3>
-      <p>Sistema completo para vendas, estoque, financeiro, NFC-e, NF-e, boletos, relatórios e frente de caixa.</p>
+      <p>Sistema completo para lojas, mercados, distribuidoras, atacados e varejo. Controle vendas, estoque, financeiro, NFC-e, NF-e, boletos e relatórios.</p>
     </div>
     <div class="card">
       <h3>Avec</h3>
-      <p>Gestão para salões de beleza, barbearias e clínicas de estética com agenda, comissões, vendas e atendimento.</p>
+      <p>Gestão para salões de beleza, barbearias, clínicas de estética e negócios de atendimento com agenda, comissões, vendas e controle financeiro.</p>
     </div>
     <div class="card">
       <h3>Certificado Digital</h3>
-      <p>Emissão de certificado digital A1 e A3 para empresas, profissionais autônomos e pessoas físicas.</p>
+      <p>Emissão de certificado digital A1 e A3 para empresas, profissionais autônomos e pessoas físicas com atendimento rápido e seguro.</p>
     </div>
     <div class="card">
       <h3>Suporte Técnico</h3>
-      <p>Atendimento remoto para configuração de sistema, impressoras, notas fiscais, banco de dados e integrações.</p>
+      <p>Configuração de impressoras, notas fiscais, banco de dados, integrações bancárias, treinamento da equipe e suporte remoto especializado.</p>
     </div>
   </div>
 </section>
 
 <section>
-  <h2>Por que escolher a JLS?</h2>
-  <div class="vantagens">
-    <div>✅ Implantação rápida</div>
-    <div>✅ Suporte remoto</div>
-    <div>✅ Treinamento completo</div>
-    <div>✅ Emissão de NFC-e e NF-e</div>
-    <div>✅ Integração bancária</div>
-    <div>✅ Atendimento em todo Brasil</div>
+  <div class="highlight">
+    <h2>Por que contratar a JLS?</h2>
+    <p class="subtitle" style="color:#cbd5e1;">Ajudamos sua empresa a sair da bagunça e ter controle real das vendas, estoque e financeiro.</p>
+    <div class="benefits">
+      <div>✅ Implantação rápida</div>
+      <div>✅ Treinamento completo</div>
+      <div>✅ Suporte remoto</div>
+      <div>✅ Emissão de NF-e e NFC-e</div>
+      <div>✅ Integração bancária</div>
+      <div>✅ Atendimento humanizado</div>
+    </div>
   </div>
 </section>
 
 <section>
-  <h2>Solicite uma demonstração</h2>
-  <div class="about">
-    Fale agora com a JLS Soluções em Tecnologia e veja qual sistema combina melhor com sua empresa.
-    <br><br>
-    📱 WhatsApp: (77) 99999-9999<br>
-    📧 E-mail: jacksonlucassantos@hotmail.com
-    <br><br>
-    <a class="btn" href="https://wa.me/5577999999999" target="_blank">Chamar no WhatsApp</a>
+  <h2>Ideal para quem?</h2>
+  <p class="subtitle">Se sua empresa vende, agenda, emite nota ou precisa controlar melhor o financeiro, podemos ajudar.</p>
+  <div class="grid">
+    <div class="card"><h3>Lojas e mercados</h3><p>Frente de caixa, estoque, emissão fiscal e controle de vendas.</p></div>
+    <div class="card"><h3>Distribuidoras</h3><p>Pedidos, vendedores, financeiro, boletos e relatórios gerenciais.</p></div>
+    <div class="card"><h3>Salões e estética</h3><p>Agenda, comissões, clientes, serviços e controle do salão.</p></div>
   </div>
 </section>
 
+<div class="cta">
+  <h2>Quer melhorar a gestão da sua empresa?</h2>
+  <p>Fale agora pelo WhatsApp e receba uma orientação sobre qual solução combina melhor com o seu negócio.</p>
+  <a class="btn" href="https://wa.me/5577988589814?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20automa%C3%A7%C3%A3o%20comercial" target="_blank">Chamar no WhatsApp</a>
+</div>
+
 <footer>
-  <p>© 2026 JLS Soluções em Tecnologia</p>
-  <p><a href="https://wa.me/5577999999999" target="_blank">Atendimento pelo WhatsApp</a></p>
+  <p><strong>JLS Soluções em Tecnologia</strong></p>
+  <p>Automação Comercial • Uniplus • Avec • Certificado Digital</p>
+  <p>WhatsApp: (77) 98858-9814 | E-mail: jacksonlucassantos@hotmail.com</p>
 </footer>
+
+<a class="zapfix" href="https://wa.me/5577988589814?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20JLS" target="_blank">WhatsApp</a>
 
 </body>
 </html>
